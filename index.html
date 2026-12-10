@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aagya Goods and Services is a Delhi-based system integrator delivering IT infrastructure, security, surveillance, biometric, and communication solutions.">
+    <title>Aagya Goods and Services | IT, Security & System Integration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@800&family=Poppins:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #333333;
+            --navy: #333333;
+            --slate: #5f5f64;
+            --surface: #ffffff;
+            --muted: #FFF2EB;
+            --line: #FFDCDC;
+            --accent: #FF2DD1;
+            --accent-strong: #FF2DD1;
+            --feature: #FFDCDC;
+            --gold: #FFDCDC;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--muted);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0;
+        }
+
+        .bg-surface { background-color: var(--surface); }
+        .bg-muted { background-color: var(--muted); }
+        .text-slate { color: var(--slate); }
+        .text-accent { color: var(--accent); }
+        .text-gold { color: var(--gold); }
+
+        .site-header {
+            background: rgba(255, 242, 235, 0.9);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 220, 220, 0.9);
+        }
+
+        .site-header.scrolled {
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 10px 32px rgba(51, 51, 51, 0.08);
+        }
+
+        .brand-logo {
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.9rem);
+            font-weight: 800;
+            line-height: 1;
+            color: var(--accent);
+            letter-spacing: 0;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -7px;
+            left: 0;
+            background-color: var(--accent);
+            transform-origin: bottom right;
+            transition: transform 0.22s ease-out;
+        }
+
+        .nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .nav-link.active::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .home-background {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFF2EB 0%, #FFDCDC 58%, #ffffff 100%);
+        }
+
+        .home-background::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('assets/aagya-services-home.jpeg') right 58px / min(1200px, 78vw) auto no-repeat;
+            filter: saturate(1.08) contrast(1.03);
+            opacity: 0.74;
+            z-index: 0;
+        }
+
+        .home-background::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(255, 242, 235, 0.96) 0%, rgba(255, 242, 235, 0.82) 31%, rgba(255, 242, 235, 0.42) 64%, rgba(255, 255, 255, 0.15) 100%),
+                linear-gradient(180deg, rgba(255, 242, 235, 0.22) 0%, rgba(255, 220, 220, 0.16) 54%, rgba(255, 242, 235, 0.78) 100%);
+            z-index: 1;
+        }
+
+        .hero {
+            min-height: 84vh;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-copy {
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .experience-band {
+            position: relative;
+            z-index: 2;
+            background: #ffffff;
+            border-top: 1px solid #FFDCDC;
+            border-bottom: 1px solid #FFDCDC;
+            box-shadow: 0 -10px 35px rgba(255, 45, 209, 0.06);
+        }
+
+        .experience-stat {
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ffffff 0%, #FFF2EB 100%);
+            border: 1px solid #FFDCDC;
+            box-shadow: 0 14px 34px rgba(51, 51, 51, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .home-background::before {
+                background-position: right 88px;
+                background-size: 980px auto;
+                opacity: 0.48;
+            }
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            border: 1px solid rgba(255, 45, 209, 0.25);
+            background: rgba(255, 255, 255, 0.75);
+            color: var(--accent);
+            border-radius: 999px;
+            padding: 0.55rem 0.85rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #d91bb0);
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 18px 36px rgba(255, 45, 209, 0.23);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 42px rgba(255, 45, 209, 0.34);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(255, 45, 209, 0.35);
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.76);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #FFDCDC;
+            border-color: rgba(255, 45, 209, 0.55);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 64px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--feature));
+            margin-top: 1rem;
+            border-radius: 999px;
+        }
+
+        .section-title.text-center::after {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            border-radius: 8px;
+            box-shadow: 0 18px 50px rgba(15, 39, 72, 0.07);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 45, 209, 0.35);
+            box-shadow: 0 24px 70px rgba(15, 39, 72, 0.11);
+        }
+
+        .service-card {
+            min-width: 0;
+            padding: 1rem;
+        }
+
+        .service-image {
+            aspect-ratio: 260 / 166;
+            max-width: 340px;
+            margin-inline: auto;
+            border-radius: 6px;
+            background-color: #f2f3f8;
+            /* Each frame shows a 260 x 166 region of the 900 x 1600 brochure. */
+            background-image: url('assets/service-brochure.jpg');
+            background-repeat: no-repeat;
+            background-size: 346.154% 963.855%;
+            background-position: var(--service-image-x) var(--service-image-y);
+        }
+
+        @media (max-width: 639px) {
+            #services-grid {
+                gap: 0.625rem;
+            }
+
+            .service-card {
+                padding: 0.625rem;
+                overflow-wrap: anywhere;
+            }
+
+            .service-image {
+                max-width: 224px;
+            }
+
+            .service-card h3 {
+                margin-top: 0.625rem;
+                font-size: 1rem;
+                line-height: 1.25;
+            }
+
+            .service-card p {
+                margin-top: 0.375rem;
+                font-size: 0.875rem;
+                line-height: 1.5;
+            }
+        }
+
+        .card:hover .icon-box,
+        .feature-panel:hover .icon-box {
+            transform: scale(1.08) rotate(-3deg);
+            box-shadow: 0 10px 24px rgba(255, 45, 209, 0.18);
+        }
+
+        .icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFDCDC;
+            color: var(--accent);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .dark-band {
+            background:
+                radial-gradient(circle at top right, rgba(255, 45, 209, 0.18), transparent 35%),
+                linear-gradient(135deg, #FFF2EB 0%, #FFDCDC 58%, #ffffff 100%);
+        }
+
+        .feature-panel {
+            border: 1px solid rgba(255, 45, 209, 0.18);
+            background: rgba(255, 255, 255, 0.72);
+            border-radius: 8px;
+            box-shadow: 0 16px 42px rgba(51, 51, 51, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .feature-panel:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 45, 209, 0.34);
+            box-shadow: 0 22px 56px rgba(51, 51, 51, 0.09);
+        }
+
+        .client-logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1rem;
+            align-items: stretch;
+        }
+
+        .client-logo-card {
+            position: relative;
+            border: 1px solid var(--line);
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 242, 235, 0.88));
+            border-radius: 8px;
+            min-height: 132px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(15, 39, 72, 0.05);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .client-logo-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 45, 209, 0.34);
+            box-shadow: 0 16px 34px rgba(255, 45, 209, 0.12);
+        }
+
+        .client-logo-card img {
+            width: 82%;
+            max-width: 170px;
+            height: 68px;
+            object-fit: contain;
+            object-position: center;
+            filter: saturate(0.95) contrast(1.04);
+            transform: scale(var(--client-logo-scale, 1));
+            transition: transform 0.22s ease, filter 0.22s ease;
+        }
+
+        .client-logo-card:hover img,
+        .client-logo-card.show-card-name img {
+            transform: translateY(-16px) scale(var(--client-logo-hover-scale, 1.04));
+            filter: saturate(1.08) contrast(1.08);
+        }
+
+        .client-logo-card img[src*="DSLSA.jpeg"],
+        .client-logo-card img[src*="edujobs.png"],
+        .client-logo-card img[src*="CDAC.jpeg"],
+        .client-logo-card img[src*="esaf.png.jpeg"],
+        .client-logo-card img[src*="dcb bank.jpeg"],
+        .client-logo-card img[src*="satya.jpeg"],
+        .client-logo-card img[src*="karnataka bank.jpg"] {
+            --client-logo-scale: 1.32;
+            --client-logo-hover-scale: 1.38;
+        }
+
+        .client-logo-card img[src*="fino bank.jpg"],
+        .client-logo-card img[src*="saggraha_management_services_pvt_ltd_cover.jpeg"],
+        .client-logo-card img[src*="TMB.png"],
+        .client-logo-card img[src*="india post.jpeg"] {
+            --client-logo-scale: 1.12;
+            --client-logo-hover-scale: 1.18;
+        }
+
+        .client-logo-card.logo-missing {
+            display: none;
+        }
+
+        .partner-card::after,
+        .client-logo-card::after {
+            content: attr(aria-label);
+            position: absolute;
+            left: 50%;
+            bottom: 0.65rem;
+            width: calc(100% - 1.35rem);
+            transform: translate(-50%, 10px) scale(0.96);
+            border: 1px solid rgba(255, 45, 209, 0.22);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--ink);
+            box-shadow: 0 12px 26px rgba(51, 51, 51, 0.12);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            line-height: 1.25;
+            padding: 0.42rem 0.55rem;
+            opacity: 0;
+            overflow-wrap: anywhere;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            white-space: normal;
+            z-index: 2;
+        }
+
+        .partner-card:hover::after,
+        .partner-card:focus-visible::after,
+        .partner-card.show-card-name::after,
+        .client-logo-card:hover::after,
+        .client-logo-card:focus-visible::after,
+        .client-logo-card.show-card-name::after {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+        }
+
+        .partner-card:focus-visible,
+        .client-logo-card:focus-visible {
+            outline: 3px solid rgba(255, 45, 209, 0.3);
+            outline-offset: 3px;
+        }
+
+        .partner-group {
+            margin-top: 3.5rem;
+        }
+
+        .partner-heading {
+            text-align: center;
+            font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .partner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.15rem;
+            align-items: stretch;
+        }
+
+        .partner-card {
+            position: relative;
+            min-height: 122px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 242, 235, 0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.15rem;
+            overflow: hidden;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--slate);
+            box-shadow: 0 14px 34px rgba(51, 51, 51, 0.06);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 45, 209, 0.34);
+            color: var(--accent);
+            box-shadow: 0 18px 40px rgba(255, 45, 209, 0.12);
+        }
+
+        .partner-card img {
+            width: 78%;
+            max-width: 155px;
+            height: 62px;
+            object-fit: contain;
+            object-position: center;
+            filter: saturate(0.92) contrast(1.04);
+            transform: scale(var(--logo-scale, 1));
+            transition: transform 0.22s ease, filter 0.22s ease;
+        }
+
+        .partner-card:hover img,
+        .partner-card.show-card-name img {
+            transform: translateY(-14px) scale(var(--logo-hover-scale, 1.04));
+            filter: saturate(1.05) contrast(1.08);
+        }
+
+        .partner-card img[src*="ASUS.png"],
+        .partner-card img[src*="PROMARK.png"],
+        .partner-card img[src*="TSC.png"],
+        .partner-card img[src*="godrej.png"],
+        .partner-card img[src*="hikvision.png"],
+        .partner-card img[src*="evolis.jpeg"],
+        .partner-card img[src*="udyama.jpeg"],
+        .partner-card img[src*="tally.jpg"],
+        .partner-card img[src*="ZKTeco.jpeg"],
+        .partner-card img[src*="Mantra_logo_wiki.jpg"],
+        .partner-card img[src*="secureye.png"],
+        .partner-card img[src*="cp plus .png"] {
+            --logo-scale: 1.42;
+            --logo-hover-scale: 1.48;
+        }
+
+        .partner-card img[src*=" SAMSUNG.png"],
+        .partner-card img[src*="nexus.png"],
+        .partner-card img[src*="SUPREMA.png"],
+        .partner-card img[src*="honeywell.svg"] {
+            --logo-scale: 1.14;
+            --logo-hover-scale: 1.2;
+        }
+
+        .partner-card.logo-missing {
+            display: none;
+        }
+
+        @media (max-width: 640px) {
+            .client-logo-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.85rem;
+            }
+
+            .client-logo-card {
+                min-height: 118px;
+                padding: 0.9rem;
+            }
+
+            .client-logo-card img {
+                width: 84%;
+                height: 52px;
+            }
+
+            .partner-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.85rem;
+            }
+
+            .partner-card {
+                min-height: 112px;
+                padding: 0.9rem;
+            }
+
+            .partner-card img {
+                width: 84%;
+                height: 50px;
+            }
+        }
+
+        .field {
+            width: 100%;
+            border: 1px solid #cfd9e6;
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(255, 45, 209, 0.12);
+        }
+
+        .contact-link {
+            color: var(--slate);
+            transition: color 0.2s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: #25D366;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 60;
+            box-shadow: 0 16px 34px rgba(37, 211, 102, 0.34);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            animation: whatsapp-pop 2.2s ease-in-out infinite;
+        }
+
+        .whatsapp-float::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: inherit;
+            border: 2px solid rgba(37, 211, 102, 0.38);
+            animation: whatsapp-ring 2.2s ease-out infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-4px) scale(1.06);
+            box-shadow: 0 22px 44px rgba(37, 211, 102, 0.42);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 74px;
+            top: 50%;
+            transform: translateY(-50%) translateX(8px);
+            white-space: nowrap;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #333333;
+            border: 1px solid #FFDCDC;
+            padding: 0.55rem 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 12px 28px rgba(51, 51, 51, 0.12);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip,
+        .whatsapp-float:focus-visible .whatsapp-tooltip {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        @keyframes whatsapp-pop {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-5px) scale(1.04); }
+        }
+
+        @keyframes whatsapp-ring {
+            0% { opacity: 0.72; transform: scale(0.88); }
+            70%, 100% { opacity: 0; transform: scale(1.32); }
+        }
+
+        @media (max-width: 640px) {
+            .brand-logo {
+                font-size: 2rem;
+            }
+
+            .hero {
+                min-height: 76vh;
+            }
+
+            .hero-copy {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2.45rem;
+                line-height: 1.08;
+            }
+
+            .hero p {
+                max-width: 100%;
+            }
+
+            .experience-stat {
+                padding: 1rem;
+            }
+
+            .whatsapp-float {
+                right: 16px;
+                bottom: 16px;
+                width: 56px;
+                height: 56px;
+            }
+
+            .whatsapp-float svg {
+                width: 29px;
+                height: 29px;
+            }
+
+            .whatsapp-tooltip {
+                display: none;
+            }
+
+            section {
+                scroll-margin-top: 80px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header" class="site-header fixed top-0 left-0 right-0 z-50 transition-shadow duration-300">
+        <div class="container mx-auto px-5 md:px-6 py-3 flex justify-between items-center">
+            <a href="#home" class="brand-logo" aria-label="Aagya Goods and Services home">
+                आ-ज्ञा
+            </a>
+            <nav class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                <a href="#home" class="nav-link font-bold text-slate">Home</a>
+                <a href="#about" class="nav-link font-bold text-slate">About</a>
+                <a href="#services" class="nav-link font-bold text-slate">Services</a>
+                <a href="#partners" class="nav-link font-bold text-slate">Partners</a>
+                <a href="#clients" class="nav-link font-bold text-slate">Clients</a>
+                <a href="#contact" class="nav-link font-bold text-slate">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 p-2" type="button" aria-label="Open navigation menu" aria-expanded="false">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-[#FFDCDC]">
+            <a href="#home" class="block py-3 px-6 text-sm font-bold text-slate hover:bg-[#FFDCDC]">Home</a>
+            <a href="#about" class="block py-3 px-6 text-sm font-bold text-slate hover:bg-[#FFDCDC]">About</a>
+            <a href="#services" class="block py-3 px-6 text-sm font-bold text-slate hover:bg-[#FFDCDC]">Services</a>
+            <a href="#partners" class="block py-3 px-6 text-sm font-bold text-slate hover:bg-[#FFDCDC]">Partners</a>
+            <a href="#clients" class="block py-3 px-6 text-sm font-bold text-slate hover:bg-[#FFDCDC]">Clients</a>
+            <a href="#contact" class="block py-3 px-6 text-sm font-bold text-slate hover:bg-[#FFDCDC]">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="home-background">
+            <section id="home" class="hero flex items-center px-5 pt-20 pb-16">
+                <div class="hero-content container mx-auto">
+                    <div class="hero-copy max-w-2xl fade-up">
+                        <!-- <div class="eyebrow mb-6">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            Delhi-based system integrator
+                        </div> -->
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-gray-800">
+                            Aagya Goods and Services
+                        </h1>
+                        <p class="mt-5 text-xl sm:text-2xl md:text-3xl font-bold text-[#FF2DD1]">
+                            Integrating Technology. Engineering Trust.
+                        </p>
+                        <p class="mt-6 text-lg md:text-xl max-w-2xl text-slate leading-relaxed">
+                            IT infrastructure, security, surveillance, biometric, and communication solutions backed by 30 years of leadership experience.
+                        </p>
+                        <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                            <a href="#contact" class="btn-primary inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-4 rounded-lg text-base font-bold">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                Enquire
+                            </a>
+                            <a href="tel:+919811338066" class="btn-secondary inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-4 rounded-lg text-base font-bold">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                                Call Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- <section class="experience-band">
+                <div class="container mx-auto px-5 md:px-6 py-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="experience-stat p-5 fade-up">
+                        <p class="stat-number text-3xl font-bold text-gray-800" data-target="30">30</p>
+                        <p class="text-sm font-bold uppercase tracking-wider text-slate mt-1">Years Experience</p>
+                    </div>
+                    <div class="experience-stat p-5 fade-up">
+                        <p class="stat-number text-3xl font-bold text-gray-800" data-target="2021">2021</p>
+                        <p class="text-sm font-bold uppercase tracking-wider text-slate mt-1">Established</p>
+                    </div>
+                    <div class="experience-stat p-5 fade-up">
+                        <p class="stat-number text-3xl font-bold text-gray-800" data-target="18" data-suffix="+">18+</p>
+                        <p class="text-sm font-bold uppercase tracking-wider text-slate mt-1">Client Names</p>
+                    </div>
+                    <div class="experience-stat p-5 fade-up">
+                        <p class="stat-number text-3xl font-bold text-gray-800" data-target="3">3</p>
+                        <p class="text-sm font-bold uppercase tracking-wider text-slate mt-1">Core Sectors</p>
+                    </div>
+                </div>
+            </section> -->
+        </div>
+
+        <section id="about" class="py-20 md:py-28 bg-muted">
+            <div class="container mx-auto px-5 md:px-6">
+                <div class="max-w-3xl mx-auto fade-up">
+                    <h2 class="section-title text-3xl md:text-4xl font-bold text-gray-800 leading-tight">About Aagya</h2>
+                    <div class="mt-6 space-y-4 text-base md:text-lg leading-relaxed text-slate">
+                        <p>
+                            Aagya Goods and Services is a Delhi-based system integrator serving public and private sector organizations. Backed by 30 years of leadership experience, we bring together IT infrastructure, communications, surveillance, biometric access control, and automation to support everyday operations across these sectors and beyond.
+                        </p>
+                        <p>
+                            For <strong class="text-gray-800">corporate teams</strong>, we bring together meeting room systems, workplace IT, automation tools, and accessories to support collaboration and day-to-day office operations.
+                        </p>
+                        <p>
+                            For <strong class="text-gray-800">government departments and public agencies</strong>, we support office IT infrastructure, secure access, biometric identification, and surveillance for public facilities.
+                        </p>
+                        <p>
+                            In <strong class="text-gray-800">education and institutions</strong>, we support digital classrooms, interactive displays, campus IT infrastructure, surveillance, and technology for school and campus administration.
+                        </p>
+                        <p>
+                            For <strong class="text-gray-800">healthcare facilities</strong>, we provide IT infrastructure and communication tools for administrative teams, along with access control and surveillance for facility operations.
+                        </p>
+                        <p>
+                            In <strong class="text-gray-800">banking, financial services, and insurance (BFSI)</strong>, we provide secure IT systems, endpoint support, and access control for branches and offices.
+                        </p>
+                        <p>
+                            For <strong class="text-gray-800">manufacturing, industrial, and infrastructure sites</strong>, we support site monitoring, staff access and attendance, and barcode or handheld data capture for field operations.
+                        </p>
+                        <p>
+                            Across <strong class="text-gray-800">retail, hospitality, and residential properties</strong>, we support surveillance, access control, and communication systems. Retail teams can also use our barcode and QR scanners for day-to-day operations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 md:py-28 bg-surface">
+            <div class="container mx-auto px-3 sm:px-5 md:px-6">
+                <div class="max-w-3xl mx-auto text-center fade-up">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-accent">Capabilities</p>
+                    <h2 class="section-title text-center mt-3 text-3xl md:text-5xl font-bold text-gray-800">Complete technology and security integration</h2>
+                    <p class="mt-6 text-lg text-slate leading-relaxed">
+                        Aagya brings together IT, security, and workplace technology, with services spanning equipment, software, system integration, and ongoing technical support.
+                    </p>
+                </div>
+                <div id="services-grid" class="mt-10 md:mt-14 grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"></div>
+            </div>
+        </section>
+
+        <section id="partners" class="py-20 md:py-28 bg-muted">
+            <div class="container mx-auto px-5 md:px-6">
+                <div class="max-w-4xl mx-auto text-center fade-up">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-accent">Alliances</p>
+                    <h2 class="section-title text-center mt-3 text-3xl md:text-5xl font-bold text-gray-800">Our Strategic Partners</h2>
+                    <p class="mt-6 text-lg text-slate leading-relaxed">
+                        We collaborate with industry-leading technology partners to deliver robust, reliable, and support-ready solutions across IT infrastructure, communication, biometric, and surveillance needs.
+                    </p>
+                </div>
+
+                <div class="partner-group fade-up">
+                    <div class="partner-grid mt-7">
+                        <div class="partner-card" aria-label="Microsoft">
+                            <img src="assets/microsoft.svg" alt="Microsoft logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Tally">
+                            <img src="assets/tally.jpg" alt="Tally logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="HP">
+                            <img src="assets/hp-2.svg" alt="HP logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Lenovo">
+                            <img src="assets/lenovo-logo-2015.svg" alt="Lenovo logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="ASUS">
+                            <img src="assets/ASUS.png" alt="ASUS logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Nexus">
+                            <img src="assets/nexus.png" alt="Nexus logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="LG">
+                            <img src="assets/lg-electronics.svg" alt="LG logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Samsung">
+                            <img src="assets/ SAMSUNG.png" alt="Samsung logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Promark">
+                            <img src="assets/PROMARK.png" alt="Promark logo" loading="lazy">
+                        </div>
+                        
+                        <div class="partner-card" aria-label="Logitech">
+                            <img src="assets/logitech-2.svg" alt="Logitech logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="APC by Schneider Electric">
+                            <img src="assets/APC.svg" alt="APC by Schneider Electric logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Thales">
+                            <img src="assets/thales-1.svg" alt="Thales logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Suprema">
+                            <img src="assets/SUPREMA.png" alt="Suprema logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="ZKTeco">
+                            <img src="assets/ZKTeco.jpeg" alt="ZKTeco logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="eSSL">
+                            <img src="assets/eSSL.jpg" alt="eSSL logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Mantra">
+                            <img src="assets/Mantra_logo_wiki.jpg" alt="Mantra logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Secureye">
+                            <img src="assets/secureye.png" alt="Secureye logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="CP PLUS">
+                            <img src="assets/cp plus .png" alt="CP PLUS logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Hikvision">
+                            <img src="assets/hikvision.png" alt="Hikvision logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Dahua">
+                            <img src="assets/Dahua_Technology_logo.svg" alt="Dahua logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Honeywell">
+                            <img src="assets/honeywell.svg" alt="Honeywell logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Godrej">
+                            <img src="assets/godrej.png" alt="Godrej logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="TSC">
+                            <img src="assets/TSC.png" alt="TSC logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Zebra">
+                            <img src="assets/zebra-technologies-logo.svg" alt="Zebra logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Evolis">
+                            <img src="assets/evolis.jpeg" alt="Evolis logo" loading="lazy">
+                        </div>
+                        <div class="partner-card" aria-label="Udyama POS">
+                            <img src="assets/udyama.jpeg" alt="Udyama POS logo" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dark-band py-20 md:py-24 text-gray-800">
+            <div class="container mx-auto px-5 md:px-6 grid lg:grid-cols-[0.85fr_1.15fr] gap-12 items-center">
+                <div class="fade-up">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#FF2DD1]">Why choose us</p>
+                    <h2 class="mt-3 text-3xl md:text-5xl font-bold leading-tight">Practical technology, accountable delivery</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div class="feature-panel p-6 fade-up">
+                        <i data-lucide="clipboard-check" class="w-7 h-7 text-[#FF2DD1]"></i>
+                        <h3 class="mt-4 font-bold text-xl">Requirement-led solutions</h3>
+                        <p class="mt-2 text-slate">Systems selected around real operational needs, not one-size-fits-all bundles.</p>
+                    </div>
+                    <div class="feature-panel p-6 fade-up">
+                        <i data-lucide="settings" class="w-7 h-7 text-[#FF2DD1]"></i>
+                        <h3 class="mt-4 font-bold text-xl">Integration support</h3>
+                        <p class="mt-2 text-slate">Hardware, software, access, and communication pieces aligned into one working setup.</p>
+                    </div>
+                    <div class="feature-panel p-6 fade-up">
+                        <i data-lucide="user-check" class="w-7 h-7 text-[#FF2DD1]"></i>
+                        <h3 class="mt-4 font-bold text-xl">Experienced leadership</h3>
+                        <p class="mt-2 text-slate">Guidance shaped by 30 years in IT, security, surveillance, and biometrics.</p>
+                    </div>
+                    <div class="feature-panel p-6 fade-up">
+                        <i data-lucide="headphones" class="w-7 h-7 text-[#FF2DD1]"></i>
+                        <h3 class="mt-4 font-bold text-xl">Responsive service</h3>
+                        <p class="mt-2 text-slate">A focused team structure for quicker coordination and clearer ownership.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clients" class="py-20 md:py-28 bg-muted">
+            <div class="container mx-auto px-5 md:px-6">
+                <div class="max-w-3xl mx-auto text-center fade-up">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-accent">Client confidence</p>
+                    <h2 class="section-title text-center mt-3 text-3xl md:text-5xl font-bold text-gray-800">Organizations we have worked with</h2>
+                    <p class="mt-6 text-lg text-slate leading-relaxed">
+                        Aagya has supported organizations across banking, education, legal, public sector, technology, and business services.
+                    </p>
+                </div>
+                <div id="client-grid" class="client-logo-grid mt-14"></div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 md:py-28 bg-surface">
+            <div class="container mx-auto px-5 md:px-6">
+                <div class="max-w-3xl mx-auto text-center fade-up">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-accent">Contact</p>
+                    <h2 class="section-title text-center mt-3 text-3xl md:text-5xl font-bold text-gray-800">Let’s discuss your requirements</h2>
+                    <p class="mt-6 text-lg text-slate leading-relaxed">
+                        Share what you need to deploy, upgrade, secure, or support. The team can schedule a meeting or video call at your convenience.
+                    </p>
+                </div>
+
+                <div class="mt-14 grid lg:grid-cols-[0.9fr_1.1fr] gap-8 max-w-6xl mx-auto">
+                    <div class="card p-7 md:p-8 fade-up">
+                        <h3 class="text-2xl font-bold text-gray-800">Get in touch</h3>
+                        <div class="mt-7 space-y-6">
+                            <div class="flex items-start gap-4">
+                                <span class="icon-box"><i data-lucide="map-pin" class="w-6 h-6"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">Address</h4>
+                                    <p class="text-slate mt-1">2708/13, Old Ranjeet Nagar,<br> South Patel Nagar<br>New Delhi - 110008, India</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="icon-box"><i data-lucide="phone" class="w-6 h-6"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">Phone</h4>
+                                    <a href="tel:+919811338066" class="contact-link block mt-1">+91 9811338066</a>
+                                    <a href="tel:+919811176608" class="contact-link block">+91 9811176608</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="icon-box"><i data-lucide="mail" class="w-6 h-6"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">Email</h4>
+                                    <a href="mailto:aagyags@aagyags.com" class="contact-link block mt-1">aagyags@aagyags.com</a>
+                                    <a href="mailto:aagyags@gmail.com" class="contact-link block mt-1">aagyags@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="icon-box"><i data-lucide="globe-2" class="w-6 h-6"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">Website</h4>
+                                    <a href="https://www.aagyags.com" target="_blank" rel="noopener noreferrer" class="contact-link block mt-1">www.aagyags.com</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="enquiry-form" class="card p-7 md:p-8 fade-up">
+                        <h3 class="text-2xl font-bold text-gray-800">Send an Enquiry on WhatsApp</h3>
+                        <div class="mt-7 grid sm:grid-cols-2 gap-5">
+                            <label class="block">
+                                <span class="text-sm font-bold text-gray-800">Name <span class="text-accent">*</span></span>
+                                <input class="field mt-2" type="text" name="name" autocomplete="name" required>
+                            </label>
+                            <label class="block">
+                                <span class="text-sm font-bold text-gray-800">Phone <span class="text-accent">*</span></span>
+                                <input class="field mt-2" type="tel" name="phone" autocomplete="tel" required inputmode="tel">
+                            </label>
+                            <label class="block sm:col-span-2">
+                                <span class="text-sm font-bold text-gray-800">Email</span>
+                                <input class="field mt-2" type="email" name="email" autocomplete="email">
+                            </label>
+                            <label class="block sm:col-span-2">
+                                <span class="text-sm font-bold text-gray-800">Requirement</span>
+                                <textarea class="field mt-2 min-h-32 resize-y" name="requirement" required></textarea>
+                            </label>
+                        </div>
+                        <button class="btn-primary mt-6 inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg text-base font-bold" type="submit">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            Send Enquiry
+                        </button>
+                        <div class="mt-8 border-l-4 border-[#FF2DD1] bg-[#FFF2EB] p-5 rounded-r-lg">
+                            <p class="font-bold text-gray-800">Narinder Nath Khanna</p>
+                            <p class="text-sm font-bold text-accent mt-1">CEO</p>
+                            <p class="text-slate mt-3">“Stay safe, stay healthy, and always be happy.”</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-#FFDCDC text-white py-8">
+        <div class="container mx-auto px-5 md:px-6 flex flex-col md:flex-row gap-3 justify-between items-center text-sm text-black">
+            <p>&copy; 2026 Aagya Goods and Services. All rights reserved.</p>
+            <br>
+            <p>IT Infrastructure | Security | Biometrics | Communication</p>
+        </div>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/919811338066" target="_blank" rel="noopener noreferrer" aria-label="Chat with Aagya Goods and Services on WhatsApp">
+        <span class="whatsapp-tooltip">Chat on WhatsApp</span>
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M16.02 3.2c-7.08 0-12.84 5.62-12.84 12.54 0 2.36.68 4.66 1.96 6.65L3 29l6.84-2.12a13.07 13.07 0 0 0 6.18 1.56c7.08 0 12.84-5.62 12.84-12.54S23.1 3.2 16.02 3.2Zm0 22.97c-1.9 0-3.76-.5-5.4-1.46l-.38-.22-4.06 1.26 1.3-3.86-.25-.4a10.17 10.17 0 0 1-1.68-5.75c0-5.66 4.7-10.27 10.47-10.27S26.5 10.08 26.5 15.74s-4.7 10.43-10.48 10.43Zm5.76-7.7c-.31-.16-1.86-.9-2.15-1-.29-.11-.5-.16-.72.16-.21.31-.82 1-.99 1.21-.18.21-.36.24-.67.08-.31-.16-1.32-.47-2.51-1.51-.93-.81-1.56-1.81-1.74-2.12-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.54-.08-.16-.72-1.68-.98-2.31-.26-.61-.52-.53-.72-.54h-.61c-.21 0-.54.08-.82.39-.28.31-1.08 1.03-1.08 2.51s1.1 2.91 1.25 3.12c.16.21 2.17 3.24 5.26 4.54.74.31 1.31.5 1.76.64.74.23 1.41.2 1.94.12.59-.09 1.86-.74 2.12-1.46.26-.72.26-1.33.18-1.46-.08-.13-.29-.21-.61-.36Z"/>
+        </svg>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('shadow-md', window.scrollY > 50);
+                header.classList.toggle('scrolled', window.scrollY > 50);
+            });
+
+            function handleLogoImage(img) {
+                function markLogoMissing() {
+                    img.style.display = 'none';
+                    img.closest('.partner-card, .client-logo-card').classList.add('logo-missing');
+                }
+
+                img.addEventListener('error', markLogoMissing);
+
+                if (img.complete && img.naturalWidth === 0) {
+                    markLogoMissing();
+                }
+            }
+
+            document.querySelectorAll('.partner-card img').forEach(handleLogoImage);
+
+            const animatedElements = document.querySelectorAll('.fade-up');
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = [...navLinks]
+                .map(link => document.querySelector(link.getAttribute('href')))
+                .filter(Boolean);
+
+            function animateStat(stat) {
+                if (stat.dataset.animated === 'true') {
+                    return;
+                }
+
+                stat.dataset.animated = 'true';
+                const target = Number(stat.dataset.target || 0);
+                const suffix = stat.dataset.suffix || '';
+                const duration = 1200;
+                const startTime = performance.now();
+
+                function update(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    stat.textContent = `${Math.round(target * eased)}${suffix}`;
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    }
+                }
+
+                requestAnimationFrame(update);
+            }
+
+            if ('IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+
+                            if (entry.target.classList.contains('experience-stat')) {
+                                const stat = entry.target.querySelector('.stat-number');
+                                if (stat) {
+                                    animateStat(stat);
+                                }
+                            }
+
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.14 });
+
+                animatedElements.forEach(element => revealObserver.observe(element));
+            } else {
+                animatedElements.forEach(element => element.classList.add('visible'));
+                statNumbers.forEach(animateStat);
+            }
+
+            function setActiveNav() {
+                let currentId = 'home';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    if (window.scrollY >= sectionTop) {
+                        currentId = section.id;
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+                });
+            }
+
+            setActiveNav();
+            window.addEventListener('scroll', setActiveNav, { passive: true });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileMenuButton.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            const enquiryForm = document.getElementById('enquiry-form');
+            enquiryForm.addEventListener('submit', event => {
+                event.preventDefault();
+
+                if (!enquiryForm.checkValidity()) {
+                    enquiryForm.reportValidity();
+                    return;
+                }
+
+                const formData = new FormData(enquiryForm);
+                const name = formData.get('name').trim();
+                const phone = formData.get('phone').trim();
+                const email = formData.get('email').trim();
+                const requirement = formData.get('requirement').trim();
+
+                if (!name || !phone) {
+                    enquiryForm.reportValidity();
+                    return;
+                }
+
+                const message = [
+                    'New enquiry from Aagya website',
+                    '',
+                    `Name: ${name}`,
+                    `Phone: ${phone}`,
+                    email ? `Email: ${email}` : 'Email: Not provided',
+                    '',
+                    'Requirement:',
+                    requirement
+                ].join('\n');
+
+                window.open(`https://wa.me/919811338066?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+            });
+
+            const servicesData = [
+                {
+                    category: 'Surveillance Solutions',
+                    imagePosition: [4.69, 29.99],
+                    description: 'CCTV cameras, video management systems, alarms, and monitoring equipment for offices, campuses, and other facilities.'
+                },
+                {
+                    category: 'Biometric Solutions',
+                    imagePosition: [50.16, 29.99],
+                    description: 'Biometric devices and systems for attendance, access control, and Aadhaar-enabled identity workflows.'
+                },
+                {
+                    category: 'IT Infrastructure',
+                    imagePosition: [95.94, 29.99],
+                    description: 'Servers, storage, networking equipment, and computers that support day-to-day business operations.'
+                },
+                {
+                    category: 'Software & Cloud',
+                    imagePosition: [4.69, 49.16],
+                    description: 'Software licensing and cloud readiness support for business applications and daily workflows.'
+                },
+                {
+                    category: 'Communication Solutions',
+                    imagePosition: [50.16, 49.16],
+                    description: 'Business phone systems, video conferencing, interactive displays, and video walls for meeting rooms and shared spaces.'
+                },
+                {
+                    category: 'Office Automation',
+                    imagePosition: [95.94, 49.16],
+                    description: 'Printers, multifunction devices, barcode and QR scanners, and handheld terminals for document handling and data capture.'
+                },
+                {
+                    category: 'Cyber Security',
+                    imagePosition: [4.69, 67.29],
+                    description: 'Endpoint and network security solutions that help protect business devices, systems, and data.'
+                },
+                {
+                    category: 'Accessories & Peripherals',
+                    imagePosition: [50.16, 67.29],
+                    description: 'Keyboards, mice, cables, and other IT accessories, along with toner and office supplies for daily use.'
+                },
+                {
+                    category: 'AMC & Technical Support Services',
+                    imagePosition: [95.94, 66.88],
+                    description: 'Annual maintenance contracts, troubleshooting, and ongoing technical support for business IT and security systems.'
+                }
+            ];
+
+            const servicesGrid = document.getElementById('services-grid');
+            servicesData.forEach(service => {
+                const card = document.createElement('article');
+                const [imageX, imageY] = service.imagePosition;
+                card.className = 'card service-card fade-up';
+                card.innerHTML = `
+                    <div class="service-image" aria-hidden="true" style="--service-image-x: ${imageX}%; --service-image-y: ${imageY}%;"></div>
+                    <h3 class="mt-4 text-lg font-bold text-gray-800">${service.category}</h3>
+                    <p class="mt-2 text-slate leading-relaxed">${service.description}</p>
+                `;
+                servicesGrid.appendChild(card);
+            });
+
+            const clients = [
+                { name: 'FINO Bank', logo: 'assets/fino bank.jpg' },
+                { name: 'DCB Bank', logo: 'assets/dcb bank.jpeg' },
+                { name: 'ESAF Bank', logo: 'assets/esaf.png.jpeg' },
+                { name: 'Karnataka Bank', logo: 'assets/karnataka bank.jpg' },
+                { name: 'Tamilnad Mercantile Bank', logo: 'assets/TMB.png' },
+                { name: 'Karur Vysya Bank', logo: 'assets/Karur_Vysya_Bank.svg.png' },
+                { name: 'Delhi State Legal Services Authority', logo: 'assets/DSLSA.jpeg' },
+                { name: 'GeoDigital Media', logo: 'assets/geodigital.jpeg' },
+                { name: 'EduJobs Academy', logo: 'assets/edujobs.png' },
+                { name: 'Amberg Infocon', logo: 'assets/amberg.png' },
+                { name: 'India Law Office', logo: 'assets/ilo-logo.svg' },
+                // { name: 'Ekesha Lifesciences', logo: 'assets/Ekesha.jpg.png' },
+                { name: 'EGIS India', logo: 'assets/egis.jpg' },
+                { name: 'Jaipuria Institute of Management', logo: 'assets/Jaipuria_Institute_of_management_logo.png' },
+                { name: 'Satya Micro Capital', logo: 'assets/satya.jpeg' },
+                { name: 'Saggraha Management Services', logo: 'assets/saggraha_management_services_pvt_ltd_cover.jpeg' },
+                { name: 'C-DAC Kolkata', logo: 'assets/CDAC.jpeg' },
+                { name: 'India Post', logo: 'assets/india post.jpeg' }
+            ];
+
+            const clientGrid = document.getElementById('client-grid');
+            clients.forEach(client => {
+                const clientCard = document.createElement('div');
+                const logo = document.createElement('img');
+                clientCard.className = 'client-logo-card fade-up';
+                clientCard.setAttribute('aria-label', client.name);
+                logo.src = client.logo;
+                logo.alt = `${client.name} logo`;
+                logo.loading = 'lazy';
+                handleLogoImage(logo);
+                clientCard.appendChild(logo);
+                clientGrid.appendChild(clientCard);
+            });
+
+            document.querySelectorAll('.partner-card, .client-logo-card').forEach(card => {
+                card.tabIndex = 0;
+                card.setAttribute('role', 'button');
+
+                function toggleCardName(event) {
+                    event.stopPropagation();
+                    document.querySelectorAll('.partner-card.show-card-name, .client-logo-card.show-card-name').forEach(openCard => {
+                        if (openCard !== card) {
+                            openCard.classList.remove('show-card-name');
+                        }
+                    });
+                    card.classList.toggle('show-card-name');
+                }
+
+                card.addEventListener('click', toggleCardName);
+                card.addEventListener('keydown', event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        toggleCardName(event);
+                    }
+                });
+            });
+
+            document.addEventListener('click', () => {
+                document.querySelectorAll('.partner-card.show-card-name, .client-logo-card.show-card-name').forEach(card => {
+                    card.classList.remove('show-card-name');
+                });
+            });
+
+            document.querySelectorAll('#services-grid .fade-up, #client-grid .fade-up').forEach(element => {
+                if ('IntersectionObserver' in window) {
+                    const lateObserver = new IntersectionObserver(entries => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('visible');
+                                lateObserver.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.14 });
+                    lateObserver.observe(element);
+                } else {
+                    element.classList.add('visible');
+                }
+            });
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
