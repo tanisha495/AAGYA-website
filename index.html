@@ -235,16 +235,189 @@
         }
 
         .service-image {
+            display: block;
+            width: 100%;
             aspect-ratio: 260 / 166;
             max-width: 340px;
             margin-inline: auto;
             border-radius: 6px;
             background-color: #f2f3f8;
-            /* Each frame shows a 260 x 166 region of the 900 x 1600 brochure. */
-            background-image: url('assets/service-brochure.jpg');
-            background-repeat: no-repeat;
-            background-size: 346.154% 963.855%;
-            background-position: var(--service-image-x) var(--service-image-y);
+            object-fit: contain;
+        }
+
+        .service-card:has([aria-controls="retail-pos-catalog"]) .service-image {
+            object-fit: cover;
+        }
+
+        .service-card:has(.service-catalog-trigger) {
+            position: relative;
+        }
+
+        .service-catalog-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            min-height: 44px;
+            margin-top: 0.25rem;
+            color: #a20b73;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .service-catalog-trigger::after {
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            content: '';
+        }
+
+        .service-catalog-trigger:hover {
+            text-decoration: underline;
+        }
+
+        .service-catalog-trigger:focus-visible::after,
+        .catalog-close:focus-visible {
+            outline: 2px solid #a20b73;
+            outline-offset: 2px;
+        }
+
+        .catalog-dialog {
+            width: min(880px, calc(100% - 1.5rem));
+            max-height: calc(100dvh - 1.5rem);
+            margin: auto;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: 0 24px 72px rgba(29, 14, 24, 0.24);
+        }
+
+        .catalog-dialog[open] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .catalog-dialog::backdrop {
+            background: rgba(30, 20, 28, 0.65);
+        }
+
+        body:has(.catalog-dialog[open]) {
+            overflow: hidden;
+        }
+
+        .catalog-header {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--line);
+            background: var(--muted);
+        }
+
+        .catalog-close {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+        }
+
+        .catalog-close:hover {
+            border-color: #a20b73;
+        }
+
+        .catalog-close span {
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: max-content;
+            gap: 0.75rem;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 0.75rem;
+        }
+
+        .catalog-product {
+            overflow: hidden;
+            overflow-wrap: anywhere;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+        }
+
+        .catalog-product-image {
+            display: block;
+            width: 100%;
+            aspect-ratio: var(--catalog-image-ratio);
+            object-fit: contain;
+            background: #faf8f9;
+        }
+
+        #surveillance-catalog {
+            --catalog-image-ratio: 264 / 200;
+        }
+
+        #biometric-catalog {
+            --catalog-image-ratio: 272 / 167;
+        }
+
+        #it-infrastructure-catalog {
+            --catalog-image-ratio: 268 / 260;
+        }
+
+        #retail-pos-catalog {
+            --catalog-image-ratio: 170 / 204;
+        }
+
+        #communication-catalog {
+            --catalog-image-ratio: 218 / 165;
+        }
+
+        #office-automation-catalog {
+            --catalog-image-ratio: 282 / 216;
+        }
+
+        #aadhaar-catalog {
+            --catalog-image-ratio: 4 / 3;
+        }
+
+        #retail-pos-catalog .catalog-product-image {
+            max-width: 180px;
+            margin-inline: auto;
+            border-radius: 6px;
+        }
+
+        .catalog-product h3 {
+            padding: 0.625rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .catalog-product p {
+            padding: 0 0.625rem 0.625rem;
+            color: var(--slate);
+            font-size: 0.8125rem;
+            line-height: 1.45;
+        }
+
+        @media (min-width: 640px) {
+            .catalog-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1rem;
+                padding: 1rem;
+            }
         }
 
         @media (max-width: 639px) {
@@ -778,12 +951,13 @@
                     <h2 class="section-title text-3xl md:text-4xl font-bold text-gray-800 leading-tight">About Aagya</h2>
                     <div class="mt-6 space-y-4 text-base md:text-lg leading-relaxed text-slate">
                         <p>
-                            Aagya Goods and Services is a Delhi-based system integrator serving public and private sector organizations. Backed by 30 years of leadership experience, we bring together IT infrastructure, communications, surveillance, biometric access control, and automation to support everyday operations across these sectors and beyond.
+                            Aagya Goods and Services is a New Delhi-based technology system integrator serving corporate  government, educational institutions, healthcare facilities, banking and financial institutions (BFSI), manufacturing and industrial units, retail businesses, hospitality establishments, logistics and warehousing operations, and residential communities. Backed by 30 years of leadership experience, we help organizations across diverse sectors adopt reliable, efficient, and future-ready technologies to enhance security, connectivity, productivity, and operational efficiency.
+
                         </p>
                         <p>
-                            For <strong class="text-gray-800">Corporate</strong>, we bring together meeting room systems, workplace IT, automation tools, and accessories to support collaboration and day-to-day office operations.
+                            We offer a comprehensive portfolio of IT Infrastructure & Networking, Surveillance & Smart Security, Biometric Attendance & Access Control, Software Licensing & Cloud Solutions, AI Automation, Cybersecurity, Audio-Video Conferencing & Communication Solutions, Interactive Panels & Smart Classrooms, Office Automation, Retail POS & Billing Solutions, Barcode & QR Scanning, Label & Mobile Printing, Self-Service Kiosks, Banking & Queue Management Systems, Computer Accessories, and Corporate Gifting. Our end-to-end services include Consulting, Solution Design, Product Supply, Installation, System Integration, Testing, Training, Annual Maintenance Contracts (AMC), and Technical Support, making Aagya a trusted one-stop technology partner for products, solutions, and services.
                         </p>
-                        <p>
+                        <!-- <p>
                             For <strong class="text-gray-800">government departments and public agencies</strong>, we support office IT infrastructure, secure access, biometric identification, and surveillance for public facilities.
                         </p>
                         <p>
@@ -800,7 +974,7 @@
                         </p>
                         <p>
                             Across <strong class="text-gray-800">retail, hospitality, and residential properties</strong>, we support surveillance, access control, and communication systems. Retail teams can also use our barcode and QR scanners for day-to-day operations.
-                        </p>
+                        </p> -->
                     </div>
                 </div>
             </div>
@@ -812,11 +986,406 @@
                     <p class="text-sm font-bold uppercase tracking-[0.2em] text-accent">Capabilities</p>
                     <h2 class="section-title text-center mt-3 text-3xl md:text-5xl font-bold text-gray-800">Complete technology and security integration</h2>
                     <p class="mt-6 text-lg text-slate leading-relaxed">
-                        Aagya brings together IT, security, and workplace technology, with services spanning equipment, software, system integration, and ongoing technical support.
+                        Explore Aagya's IT, security, and automation solutions for workplaces and customer-facing operations. We help design and install the right systems, then keep them running with training and technical support.
                     </p>
                 </div>
                 <div id="services-grid" class="mt-10 md:mt-14 grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"></div>
             </div>
+            <dialog id="surveillance-catalog" class="catalog-dialog" aria-labelledby="surveillance-catalog-title">
+                <div class="catalog-header">
+                    <h2 id="surveillance-catalog-title" class="text-lg sm:text-2xl font-bold">Surveillance Solutions</h2>
+                    <form method="dialog">
+                        <button type="submit" class="catalog-close" aria-label="Close surveillance products" title="Close" autofocus>
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </form>
+                </div>
+                <ul class="catalog-grid" aria-label="Surveillance products" tabindex="0">
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/surveillance-1.webp" alt="" loading="lazy" decoding="async">
+                        <h3>IP / Wi-Fi Cameras</h3>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/surveillance-2.webp" alt="" loading="lazy" decoding="async">
+                        <h3>PTZ / ANPR / Thermal Cameras</h3>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/surveillance-3.webp" alt="" loading="lazy" decoding="async">
+                        <h3>AI Video Analytics</h3>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/surveillance-4.webp" alt="" loading="lazy" decoding="async">
+                        <h3>VMS Control Room</h3>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/surveillance-5.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Video / Audio Door Phone</h3>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/surveillance-6.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Fire / Burglar Alarm</h3>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/surveillance-7.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Search Light / Boom Barrier / Perimeter Security</h3>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/surveillance-8.webp" alt="" loading="lazy" decoding="async">
+                        <h3>DFMD / Handheld Metal Detector</h3>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/surveillance-9.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Surveillance Accessories</h3>
+                    </li>
+                </ul>
+            </dialog>
+            <dialog id="biometric-catalog" class="catalog-dialog" aria-labelledby="biometric-catalog-title">
+                <div class="catalog-header">
+                    <h2 id="biometric-catalog-title" class="text-lg sm:text-2xl font-bold">Biometric Solutions</h2>
+                    <form method="dialog">
+                        <button type="submit" class="catalog-close" aria-label="Close biometric products" title="Close" autofocus>
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </form>
+                </div>
+                <ul class="catalog-grid" aria-label="Biometric products" tabindex="0">
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/biometric-1.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Aadhaar Biometric Scanners</h3>
+                        <p>Fingerprint, single- and dual-iris, and slap fingerprint scanners.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/biometric-2.webp" alt="" loading="lazy" decoding="async">
+                        <h3>AEBAS Devices</h3>
+                        <p>Devices for Aadhaar Enabled Biometric Attendance.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/biometric-3.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Handheld Biometric Devices</h3>
+                        <p>Handheld POS, micro-ATM, and portable authentication devices.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/biometric-4.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Biometric Attendance Devices</h3>
+                        <p>Face, fingerprint, card, and PIN-based attendance.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/biometric-5.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Advanced Attendance Solutions</h3>
+                        <p>QR attendance, CCTV-based face attendance, and a GPS-enabled mobile app.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/biometric-6.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Attendance &amp; Management Software</h3>
+                        <p>HRMS, leave, payroll, visitor, canteen, parking, and asset management.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/biometric-7.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Access Control Systems</h3>
+                        <p>Single- and multi-door access, smart locks, and fire alarm integration.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/biometric-8.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Entrance Control Systems</h3>
+                        <p>Turnstiles, flap barriers, and boom barriers.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/biometric-9.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Installation, Implementation &amp; Technical Support</h3>
+                        <p>Installation, system implementation, and ongoing technical support.</p>
+                    </li>
+                </ul>
+            </dialog>
+            <dialog id="it-infrastructure-catalog" class="catalog-dialog" aria-labelledby="it-infrastructure-catalog-title">
+                <div class="catalog-header">
+                    <h2 id="it-infrastructure-catalog-title" class="text-lg sm:text-2xl font-bold">IT Infrastructure Solutions</h2>
+                    <form method="dialog">
+                        <button type="submit" class="catalog-close" aria-label="Close IT infrastructure products" title="Close" autofocus>
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </form>
+                </div>
+                <ul class="catalog-grid" aria-label="IT infrastructure products" tabindex="0">
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/it-infrastructure-1.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Computers &amp; IT Hardware</h3>
+                        <p>Desktops, laptops, monitors, and peripherals for everyday work.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/it-infrastructure-2.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Servers &amp; Storage</h3>
+                        <p>Rack and tower servers, plus storage systems for business applications and data.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/it-infrastructure-3.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Networking, Cabling &amp; Fiber</h3>
+                        <p>Routers, switches, structured cabling, and fiber-optic connectivity.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/it-infrastructure-4.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Wi-Fi &amp; Wireless</h3>
+                        <p>Wireless access points and mesh Wi-Fi for connected workspaces.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/it-infrastructure-5.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Power Solutions</h3>
+                        <p>UPS units, backup batteries, and power distribution for IT equipment.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/it-infrastructure-6.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Software, Cloud &amp; Backup</h3>
+                        <p>Business software, cloud solutions, and backup systems to protect data.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/it-infrastructure-7.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Cyber Security &amp; Antivirus</h3>
+                        <p>Antivirus and security solutions for endpoints and networks.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/it-infrastructure-8.webp" alt="" loading="lazy" decoding="async">
+                        <h3>AI &amp; Automation Solutions</h3>
+                        <p>AI tools and workflow automation for routine business tasks.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/it-infrastructure-9.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Installation, Integration &amp; AMC</h3>
+                        <p>Equipment installation, system integration, and annual maintenance contracts.</p>
+                    </li>
+                </ul>
+            </dialog>
+            <dialog id="retail-pos-catalog" class="catalog-dialog" aria-labelledby="retail-pos-catalog-title">
+                <div class="catalog-header">
+                    <h2 id="retail-pos-catalog-title" class="text-lg sm:text-2xl font-bold">Retail Billing, POS &amp; Business Automation</h2>
+                    <form method="dialog">
+                        <button type="submit" class="catalog-close" aria-label="Close retail POS products" title="Close" autofocus>
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </form>
+                </div>
+                <ul class="catalog-grid" aria-label="Retail POS and business automation products" tabindex="0">
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/retail-pos-1.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Touch POS &amp; Billing Machines</h3>
+                        <p>Touchscreen billing terminals for POS counters and retail checkout.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/retail-pos-2.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Retail Billing Software</h3>
+                        <p>Billing, inventory, reporting, and day-to-day store operations.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/retail-pos-3.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Barcode Scanners</h3>
+                        <p>Wired, wireless, and handheld barcode scanners.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/retail-pos-4.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Barcode &amp; Label Printers</h3>
+                        <p>Print barcode labels, tags, and stickers.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/retail-pos-5.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Mobile &amp; Thermal Printers</h3>
+                        <p>Portable billing printers and thermal receipt printers.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/retail-pos-6.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Cash Drawers &amp; Billing Accessories</h3>
+                        <p>Cash drawers, customer displays, and other POS accessories.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/retail-pos-7.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Self-Service &amp; Ordering Kiosks</h3>
+                        <p>Touchscreen kiosks for ordering, self-check-in, and customer service.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/retail-pos-8.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Queue Management &amp; Banking Solutions</h3>
+                        <p>Token displays, cheque printing, and passbook solutions.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/retail-pos-9.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Digital Signage &amp; LED Display Solutions</h3>
+                        <p>Digital standees, commercial displays, and LED walls.</p>
+                    </li>
+                </ul>
+            </dialog>
+            <dialog id="communication-catalog" class="catalog-dialog" aria-labelledby="communication-catalog-title">
+                <div class="catalog-header">
+                    <h2 id="communication-catalog-title" class="text-lg sm:text-2xl font-bold">Communication Solutions</h2>
+                    <form method="dialog">
+                        <button type="submit" class="catalog-close" aria-label="Close communication products" title="Close" autofocus>
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </form>
+                </div>
+                <ul class="catalog-grid" aria-label="Communication products and services" tabindex="0">
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/communication-1.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Interactive Panels &amp; Smart Classrooms</h3>
+                        <p>Interactive displays for digital teaching, classroom collaboration, and learning.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/communication-2.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Commercial Displays &amp; Signage</h3>
+                        <p>Commercial displays for wayfinding, brand promotion, and digital messaging.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/communication-3.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Audio &amp; Video Conferencing</h3>
+                        <p>Meeting room equipment for virtual meetings, remote collaboration, and hybrid work.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/communication-4.webp" alt="" loading="lazy" decoding="async">
+                        <h3>EPABX / IP-PBX &amp; Business Phones</h3>
+                        <p>Office phone systems with extensions, call management, and interactive voice menus (IVR).</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/communication-5.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Intercom &amp; Two-Way Communication</h3>
+                        <p>Two-way communication between classrooms, departments, and campus facilities.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/communication-6.webp" alt="" loading="lazy" decoding="async">
+                        <h3>PA, Broadcast &amp; Bell Systems</h3>
+                        <p>Public address systems for announcements, automatic bells, and multi-zone paging.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/communication-7.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Audience Response &amp; Token Systems</h3>
+                        <p>Tools for classroom quizzes, voting, exams, and queue management.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/communication-8.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Wireless Radio &amp; Cloud Telephony</h3>
+                        <p>Two-way radios for instant team communication and cloud calling for mobile teams.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/communication-9.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Installation, Integration &amp; AMC</h3>
+                        <p>System design, installation, integration, and ongoing support through annual maintenance contracts.</p>
+                    </li>
+                </ul>
+            </dialog>
+            <dialog id="office-automation-catalog" class="catalog-dialog" aria-labelledby="office-automation-catalog-title">
+                <div class="catalog-header">
+                    <h2 id="office-automation-catalog-title" class="text-lg sm:text-2xl font-bold">Office Automation, Accessories &amp; Services</h2>
+                    <form method="dialog">
+                        <button type="submit" class="catalog-close" aria-label="Close office automation products" title="Close" autofocus>
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </form>
+                </div>
+                <ul class="catalog-grid" aria-label="Office automation products and services" tabindex="0">
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/office-automation-1.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Multifunction Printers &amp; Copiers</h3>
+                        <p>Multifunction devices for printing, copying, and scanning.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/office-automation-2.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Scanners &amp; Document Solutions</h3>
+                        <p>Document and flatbed scanners for converting paper records into digital files.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/office-automation-3.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Shredders &amp; Office Machines</h3>
+                        <p>Paper shredders, binding machines, laminators, and currency counters.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/office-automation-4.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Computer &amp; Office Accessories</h3>
+                        <p>Peripherals, cables, and adapters for office workstations.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/office-automation-5.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Printer Consumables</h3>
+                        <p>Toner, ink, drums, and other printer supplies.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/office-automation-6.webp" alt="" loading="lazy" decoding="async">
+                        <h3>IT Spares &amp; Components</h3>
+                        <p>RAM, SSDs, hard drives, batteries, motherboards, and other replacement parts.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/office-automation-7.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Corporate Gifts</h3>
+                        <p>Premium and customized gifts for employees and clients.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/office-automation-8.webp" alt="" loading="lazy" decoding="async">
+                        <h3>AMC &amp; Technical Support</h3>
+                        <p>Annual maintenance contracts, repairs, and on-site technical support.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/office-automation-9.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Care Packs &amp; Warranty Support</h3>
+                        <p>Extended warranty options and priority support.</p>
+                    </li>
+                </ul>
+            </dialog>
+            <dialog id="aadhaar-catalog" class="catalog-dialog" aria-labelledby="aadhaar-catalog-title">
+                <div class="catalog-header">
+                    <h2 id="aadhaar-catalog-title" class="text-lg sm:text-2xl font-bold">Aadhaar Authentication Devices &amp; Solutions</h2>
+                    <form method="dialog">
+                        <button type="submit" class="catalog-close" aria-label="Close Aadhaar authentication products" title="Close" autofocus>
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </form>
+                </div>
+                <ul class="catalog-grid" aria-label="Aadhaar authentication products and related equipment" tabindex="0">
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/aadhaar-1.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Slap Scanner</h3>
+                        <p>Captures four fingerprints at once.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/aadhaar-2.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Dual Iris Scanner</h3>
+                        <p>Captures both irises for biometric verification.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/aadhaar-3.webp" alt="" loading="lazy" decoding="async">
+                        <h3>USB GPS Receiver</h3>
+                        <p>Adds location data to supported devices and applications.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/aadhaar-4.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Web Camera</h3>
+                        <p>Captures images for identification workflows.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/aadhaar-5.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Single Iris Scanner</h3>
+                        <p>Captures one iris for biometric authentication.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/aadhaar-6.webp" alt="" loading="lazy" decoding="async">
+                        <h3>Single Fingerprint Scanner</h3>
+                        <p>Captures one fingerprint for biometric authentication.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/aadhaar-7.webp" alt="" loading="lazy" decoding="async">
+                        <h3>AEBAS Device</h3>
+                        <p>Terminal for Aadhaar-enabled biometric attendance.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/aadhaar-8.webp" alt="" loading="lazy" decoding="async">
+                        <h3>PVC Card Printer</h3>
+                        <p>Prints PVC ID cards.</p>
+                    </li>
+                    <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/card-photos/aadhaar-9.webp" alt="" loading="lazy" decoding="async">
+                        <h3>AePS / Mobile POS</h3>
+                        <p>Portable point-of-sale terminal for Aadhaar-enabled payments.</p>
+                    </li>
+                    <!-- <li class="catalog-product">
+                        <img class="catalog-product-image" src="assets/retail-pos-terminal.webp" alt="" loading="lazy" decoding="async">
+                        <h3> System</h3>
+                        <p>Point-of-sale equipment for retail billing and checkout.</p>
+                    </li> -->
+                </ul>
+            </dialog>
         </section>
 
         <section id="partners" class="py-20 md:py-28 bg-muted">
@@ -1206,62 +1775,89 @@
 
             const servicesData = [
                 {
-                    category: 'Surveillance Solutions',
-                    imagePosition: [4.69, 29.99],
-                    description: 'CCTV cameras, video management systems, alarms, and monitoring equipment for offices, campuses, and other facilities.'
+                    category: 'Surveillance & Security Solution',
+                    catalogId: 'surveillance-catalog',
+                    image: 'assets/card-photos/surveillance-cover.jpg',
+                    imageAlt: 'Illustration of bullet and dome security cameras in front of a monitoring display',
+                    description: 'IP, Wi-Fi, PTZ, ANPR, and Thermal Cameras, AI Video Analytics and VMS Control Rooms. The range also includes video door phones, fire and burglar alarms, searchlight, perimeter security, metal detectors, and surveillance accessories, etc.'
                 },
                 {
                     category: 'Biometric Solutions',
-                    imagePosition: [50.16, 29.99],
-                    description: 'Biometric devices and systems for attendance, access control, and Aadhaar-enabled identity workflows.'
+                    catalogId: 'biometric-catalog',
+                    image: 'assets/card-photos/biometric-cover.jpg',
+                    imageAlt: 'Illustration of facial recognition and fingerprint attendance terminals with a contactless access reader',
+                    description: 'Aadhaar biometric scanners, AEBAS and handheld POS devices, fingerprint, face, QR and CCTV camera based attendance, and attendance management software, smart locks, turnstiles, and Boom barriers etc.'
                 },
                 {
-                    category: 'IT Infrastructure',
-                    imagePosition: [95.94, 29.99],
-                    description: 'Servers, storage, networking equipment, and computers that support day-to-day business operations.'
+                    category: 'Aadhaar Authentication',
+                    catalogId: 'aadhaar-catalog',
+                    image: 'assets/card-photos/aadhaar-cover.jpg',
+                    imageAlt: 'Illustration of a four-finger biometric scanner in use',
+                    description: 'Fingerprint, slap and iris scanners, webcams, GPS receivers, AEBAS Device, AEPS POS Device, PVC card printers, etc.'
                 },
                 {
-                    category: 'Software & Cloud',
-                    imagePosition: [4.69, 49.16],
-                    description: 'Software licensing and cloud readiness support for business applications and daily workflows.'
+                    category: 'IT Infrastructure Solutions',
+                    catalogId: 'it-infrastructure-catalog',
+                    image: 'assets/card-photos/it-infrastructure-cover.jpg',
+                    imageAlt: 'Illustration of a server rack, four-bay storage unit, and Ethernet switch',
+                    description: 'Servers, storage, desktop, laptop, workstation networking, power backup, software licensing, cloud backup, cybersecurity, AI automation, etc.'
                 },
                 {
                     category: 'Communication Solutions',
-                    imagePosition: [50.16, 49.16],
-                    description: 'Business phone systems, video conferencing, interactive displays, and video walls for meeting rooms and shared spaces.'
+                    catalogId: 'communication-catalog',
+                    image: 'assets/card-photos/communication-cover.jpg',
+                    imageAlt: 'Illustration of a video conferencing display, camera, speakerphone, and desk phone',
+                    description: 'Interactive panels, smart classrooms, digital signage, video wall, commercial display, video conferencing, IP phones, Public Address, two-way communication, bell systems, audience response, token systems, etc.'
                 },
                 {
-                    category: 'Office Automation',
-                    imagePosition: [95.94, 49.16],
-                    description: 'Printers, multifunction devices, barcode and QR scanners, and handheld terminals for document handling and data capture.'
+                    category: 'Office Automation, Accessories & Services',
+                    catalogId: 'office-automation-catalog',
+                    image: 'assets/card-photos/office-automation-cover.jpg',
+                    imageAlt: 'Illustration of a multifunction printer, document scanner, and paper shredder',
+                    description: 'Multifunction printers, copiers, scanners, Paper Shredders, Cash Counting Machines, Catridge and Toner, IT spare parts and accessories, corporate gifts, maintenance contracts, technical support, and extended warranty care pack.'
                 },
                 {
-                    category: 'Cyber Security',
-                    imagePosition: [4.69, 67.29],
-                    description: 'Endpoint and network security solutions that help protect business devices, systems, and data.'
+                    category: 'Retail POS, Billing & Business Automation',
+                    catalogId: 'retail-pos-catalog',
+                    image: 'assets/card-photos/services-7.webp',
+                    imageAlt: 'Touchscreen POS terminal with a barcode scanner, receipt printer, and open cash drawer',
+                    description: 'Touchscreen POS and billing software, cash drawers, barcode scanners, label and receipt printers, self-service kiosks, queue management and digital signage.'
                 },
                 {
-                    category: 'Accessories & Peripherals',
-                    imagePosition: [50.16, 67.29],
-                    description: 'Keyboards, mice, cables, and other IT accessories, along with toner and office supplies for daily use.'
+                    category: 'Accessories & Corporate Gifting',
+                    image: 'assets/card-photos/accessories-cover.jpg',
+                    imageAlt: 'Keyboard, mouse, and USB cable beside a corporate gift set with a notebook, pen, and bottle',
+                    description: 'Computer accessories such as keyboards, mice, and cables, plus office supplies and corporate gifting options.'
                 },
                 {
-                    category: 'AMC & Technical Support Services',
-                    imagePosition: [95.94, 66.88],
-                    description: 'Annual maintenance contracts, troubleshooting, and ongoing technical support for business IT and security systems.'
+                    category: 'Integration, AMC & Technical Support',
+                    image: 'assets/card-photos/technical-support-cover.jpg',
+                    imageAlt: 'IT technician checking a network rack beside a laptop displaying hardware status',
+                    description: 'Consulting, solution design, product supply, installation, system integration, testing, and training, followed by annual maintenance contracts (AMC) and technical support.'
                 }
             ];
 
             const servicesGrid = document.getElementById('services-grid');
             servicesData.forEach(service => {
                 const card = document.createElement('article');
-                const [imageX, imageY] = service.imagePosition;
                 card.className = 'card service-card fade-up';
                 card.innerHTML = `
-                    <div class="service-image" aria-hidden="true" style="--service-image-x: ${imageX}%; --service-image-y: ${imageY}%;"></div>
+                    <img class="service-image" src="${service.image}" alt="${service.imageAlt ?? ''}" loading="lazy" decoding="async">
                     <h3 class="mt-4 text-lg font-bold text-gray-800">${service.category}</h3>
                     <p class="mt-2 text-slate leading-relaxed">${service.description}</p>
                 `;
+                if (service.catalogId) {
+                    const catalog = document.getElementById(service.catalogId);
+                    const trigger = document.createElement('button');
+                    trigger.className = 'service-catalog-trigger';
+                    trigger.type = 'button';
+                    trigger.setAttribute('aria-haspopup', 'dialog');
+                    trigger.setAttribute('aria-controls', catalog.id);
+                    trigger.setAttribute('aria-label', `View products for ${service.category}`);
+                    trigger.innerHTML = 'View products <i data-lucide="chevron-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>';
+                    trigger.addEventListener('click', () => catalog.showModal());
+                    card.appendChild(trigger);
+                }
                 servicesGrid.appendChild(card);
             });
 
